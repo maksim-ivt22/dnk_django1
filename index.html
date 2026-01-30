@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Урок по веб-программированию — Django (3 часа)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      max-width: 960px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      padding: 2.5rem;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-weight: 700;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      color: #34495e;
+      font-weight: 600;
+      margin-top: 2.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    hr {
+      margin: 2.2rem 0;
+      border-color: #e0e0e0;
+      opacity: 0.5;
+    }
+
+    .text-muted {
+      color: #7f8c8d !important;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      text-align: justify;
+    }
+
+    ul, ol {
+      padding-left: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    pre {
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 1.2rem;
+      margin: 1.2rem 0;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    code {
+      background-color: #f8f9fa;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #d63384;
+    }
+
+    .table {
+      margin: 1.5rem 0;
+      border: 1px solid #dee2e6;
+    }
+
+    .table th {
+      background-color: #f1f8ff;
+      font-weight: 600;
+    }
+
+    .alert {
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin: 1.5rem 0;
+      padding: 1.2rem;
+    }
+
+    .alert-secondary {
+      background-color: #f8f9fa;
+      border-color: #6c757d;
+      color: #383d41;
+    }
+
+    .alert-success {
+      background-color: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+    }
+
+    .alert-info {
+      background-color: #d1ecf1;
+      border-color: #17a2b8;
+      color: #0c5460;
+    }
+
+    blockquote {
+      border-left: 4px solid #3498db;
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+      color: #555;
+    }
+
+    .lesson-step {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      border-left: 4px solid #3498db;
+    }
+
+    .lesson-step h4 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background-color: #f1f8ff;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .highlight {
+      background-color: #fff3cd;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container my-4">
+
+<h1>Урок по веб-программированию — Django Framework</h1>
+
+<p class="text-muted">
+ДНК: Веб-программирование<br>
+Иванов М.М
+</p>
+
+<hr>
+
+<h2>Цель урока</h2>
+<p>
+Изучить основы серверного веб-программирования с использованием фреймворка Django,
+научиться создавать Django-проекты, HTML-шаблоны и передавать данные
+из Python в HTML-страницы.
+</p>
+
+<hr>
+
+<div class="card">
+  <div class="card-header">Часть 1. Теория</div>
+  <div class="card-body">
+    <h3>1.1 Что такое веб-программирование</h3>
+    <p>
+    Веб-программирование — это процесс создания веб-сайтов и веб-приложений.
+    </p>
+
+    <ul>
+      <li><strong>Клиентская часть</strong>: HTML, CSS, JavaScript (без учета фреймворков и тд тп)</li>
+      <li><strong>Серверная часть</strong>: Python, PHP, Java, Node.js (Так же без учета фреймворков)</li>
+    </ul>
+
+    <p>
+    Статический сайт состоит из HTML-файлов.
+    Динамический сайт формируется сервером при каждом запросе пользователя.
+    </p>
+
+    <h3>1.2 Что такое Django</h3>
+    <p>
+    <strong>Django</strong> — серверный веб-фреймворк на языке Python,
+    который используется для разработки динамических веб-приложений.
+    </p>
+
+    <ul>
+      <li>Работает на стороне сервера</li>
+      <li>Генерирует HTML-страницы</li>
+      <li>Используется в облачных системах</li>
+      <li>Поддерживает архитектуру MVT</li>
+    </ul>
+
+    <h3>1.3 Архитектура MVT</h3>
+
+    <table class="table table-bordered">
+    <tr>
+      <th>Компонент</th>
+      <th>Описание</th>
+    </tr>
+    <tr>
+      <td>Model</td>
+      <td>Работа с данными и базой данных</td>
+    </tr>
+    <tr>
+      <td>View</td>
+      <td>Обработка запросов пользователя</td>
+    </tr>
+    <tr>
+      <td>Template</td>
+      <td>HTML-страницы (интерфейс)</td>
+    </tr>
+    </table>
+  </div>
+</div>
+
+<hr>
+
+<div class="card">
+  <div class="card-header">Часть 2. Практика — создание проекта</div>
+  <div class="card-body">
+    <div class="lesson-step">
+      <h4>Шаг 1. Проверка Python</h4>
+      <ol>
+        <li>Откройте командную строку (CMD / PowerShell / Terminal)</li>
+        <li>Введите команду:
+          <pre><code>python --version</code></pre>
+        </li>
+        <li>Убедитесь, что Python установлен (версия 3.x)</li>
+      </ol>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 2. Установка Django</h4>
+      <ol>
+        <li>В командной строке выполните:
+          <pre><code>pip install django</code></pre>
+        </li>
+        <li>После установки проверьте версию:
+          <pre><code>django-admin --version</code></pre>
+        </li>
+      </ol>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 3. Создание Django-проекта</h4>
+      <ol>
+        <li>Перейдите в папку, где будет проект</li>
+        <li>Создайте проект:
+          <pre><code>django-admin startproject web_project</code></pre>
+        </li>
+        <li>Перейдите в папку проекта:
+          <pre><code>cd web_project</code></pre>
+        </li>
+        <li>Запустите сервер:
+          <pre><code>python manage.py runserver</code></pre>
+        </li>
+        <li>Откройте браузер и перейдите по адресу:
+          <strong>http://127.0.0.1:8000</strong>
+        </li>
+      </ol>
+
+      <p class="alert alert-success">
+      Если появилась стартовая страница Django — проект создан успешно.
+      </p>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 4. Создание приложения</h4>
+      <ol>
+        <li>Остановите сервер (Ctrl + C)</li>
+        <li>Создайте приложение:
+          <pre><code>python manage.py startapp main</code></pre>
+        </li>
+        <li>Откройте папку проекта в редакторе кода</li>
+      </ol>
+
+      <p>Структура проекта:</p>
+
+      <pre><code>web_project/
+ ├─ web_project/
+ ├─ main/
+ ├─ manage.py</code></pre>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="card">
+  <div class="card-header">Часть 3. HTML и шаблоны Django</div>
+  <div class="card-body">
+    <div class="lesson-step">
+      <h4>Шаг 5. Подключение приложения</h4>
+      <ol>
+        <li>Откройте файл <code>settings.py</code></li>
+        <li>Найдите список <code>INSTALLED_APPS</code></li>
+        <li>Добавьте приложение <code>main</code></li>
+      </ol>
+
+      <pre><code>INSTALLED_APPS = [
+  ...
+  'main',
+]</code></pre>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 6. Создание HTML-шаблона</h4>
+      <ol>
+        <li>В папке <code>main</code> создайте папку <code>templates</code></li>
+        <li>Внутри создайте файл <code>index.html</code></li>
+        <li>Добавьте HTML-код:
+          <pre><code>&lt;h1&gt;Hello from Django!&lt;/h1&gt;</code></pre>
+        </li>
+      </ol>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 7. Создание представления (View)</h4>
+      <ol>
+        <li>Откройте файл <code>views.py</code></li>
+        <li>Добавьте код:
+          <pre><code>
+from django.shortcuts import render
+
+def index(request):
+    return render(request, 'index.html', {
+        'title': 'Мой первый Django-сайт',
+        'user': 'Студент'
+    })
+          </code></pre>
+        </li>
+      </ol>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 8. Отображение данных в HTML</h4>
+      <p>В файле <code>index.html</code> используйте переменные:</p>
+
+      <div class="alert alert-secondary">
+      <code>{{ title }}</code><br>
+      <code>{{ user }}</code>
+      </div>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 9. Запуск и проверка</h4>
+      <ol>
+        <li>Запустите сервер:
+          <pre><code>python manage.py runserver</code></pre>
+        </li>
+        <li>Откройте сайт в браузере</li>
+        <li>Убедитесь, что данные отображаются</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<h2>Практическое задание</h2>
+
+<ol>
+  <li>Измените заголовок страницы</li>
+  <li>Добавьте своё имя</li>
+  <li>Добавьте Bootstrap-оформление (при желании)</li>
+  <li>Сделайте пару дополнительных блоков (div, h1, p, img)</li>
+</ol>
+
+<hr>
+
+<div class="card">
+  <div class="card-header">Часть 4. Продвинутая практика</div>
+  <div class="card-body">
+    <div class="lesson-step">
+      <h4>Шаг 10. Настройка маршрутов (URLs)</h4>
+      <ol>
+        <li>Откройте файл <code>main/urls.py</code></li>
+        <li>Если файла нет — создайте его вручную</li>
+        <li>Добавьте следующий код:</li>
+      </ol>
+
+      <pre><code>
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+]
+      </code></pre>
+
+      <ol start="4">
+        <li>Откройте файл <code>web_project/urls.py</code></li>
+        <li>Подключите маршруты приложения:</li>
+      </ol>
+
+      <pre><code>
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('main.urls')),
+]
+      </code></pre>
+
+      <p class="alert alert-info">
+      Теперь Django знает, какую страницу показывать при открытии сайта.
+      </p>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 11. Использование базового HTML-шаблона</h4>
+      <ol>
+        <li>В папке <code>templates</code> создайте файл <code>base.html</code></li>
+        <li>Добавьте в него базовую разметку:</li>
+      </ol>
+
+      <pre><code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Django Site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;h1&gt;Учебный Django-проект&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  {% block content %}{% endblock %}
+&lt;/main&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+      </code></pre>
+
+      <ol start="3">
+        <li>В файле <code>index.html</code> используйте наследование:</li>
+      </ol>
+
+      <pre><code>
+{% extends 'base.html' %}
+
+{% block content %}
+&lt;h2&gt;Главная страница&lt;/h2&gt;
+{% endblock %}
+      </code></pre>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 12. Передача нескольких данных в шаблон</h4>
+      <ol>
+        <li>Откройте <code>views.py</code></li>
+        <li>Измените функцию представления:</li>
+      </ol>
+
+      <pre><code>
+def index(request):
+    return render(request, 'index.html', {
+        'title': 'Главная страница',
+        'student': 'Иванов М.М.',
+        'group': 'ИВТ-22-1'
+    })
+      </code></pre>
+
+      <ol start="3">
+        <li>Выведите данные в HTML:</li>
+      </ol>
+
+      <pre><code>
+&lt;p&gt;Студент: {{ student }}&lt;/p&gt;
+&lt;p&gt;Группа: {{ group }}&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 13. Использование циклов в шаблоне</h4>
+      <ol>
+        <li>В <code>views.py</code> добавьте список:</li>
+      </ol>
+
+      <pre><code>
+subjects = ['Web', 'Python', 'Cloud', 'Django']
+
+return render(request, 'index.html', {
+    'subjects': subjects
+})
+      </code></pre>
+
+      <ol start="2">
+        <li>В <code>index.html</code> используйте цикл:</li>
+      </ol>
+
+      <pre><code>
+&lt;ul&gt;
+{% for item in subjects %}
+  &lt;li&gt;{{ item }}&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+      </code></pre>
+
+      <p class="alert alert-success">
+      Циклы позволяют динамически формировать HTML-контент.
+      </p>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 14. Подключение статических файлов (CSS)</h4>
+      <ol>
+        <li>В папке <code>main</code> создайте структуру:</li>
+      </ol>
+
+      <pre><code>
+main/
+ └─ static/
+    └─ main/
+       └─ style.css
+      </code></pre>
+
+      <ol start="2">
+        <li>Добавьте в <code>style.css</code>:</li>
+      </ol>
+
+      <pre><code>
+body {
+  background-color: #f8f9fa;
+}
+      </code></pre>
+
+      <ol start="3">
+        <li>В HTML подключите CSS:</li>
+      </ol>
+
+      <pre><code>
+{% load static %}
+&lt;link rel="stylesheet" href="{% static 'main/style.css' %}"&gt;
+      </code></pre>
+    </div>
+
+    <div class="lesson-step">
+      <h4>Шаг 15. Подготовка к конечному результату</h4>
+      <ol>
+        <li>Остановите сервер Django</li>
+        <li>Убедитесь, что проект запускается без ошибок</li>
+        <li>Проверьте структуру проекта</li>
+      </ol>
+
+      <p>
+      Django-проекты часто разворачиваются на облачных серверах
+      или используются как основа backend-части веб-приложений.
+      </p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
